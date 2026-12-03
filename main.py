@@ -18,12 +18,14 @@ for l in u:
  if any(len(w)>2 and w.lower() in s for w in W(l)):
   for w in N(l):
    if w not in r:r.append(w)
-t='oh '+d['name']+', '+M[d['mood']]
+t='oh '+d['name']+', '+M.get(d['mood'],'yay')
 if r:t+=' '+' '.join(r)
 L=lambda z:[w.lower() for w in W(z)]
 if p and L(t)==L(p[-1]):t+=' again'
-v=[]
+v=[];q=set()
 for w in N(m):
+ if w in q:continue
+ q.add(w)
  if v and len(v[-1])+1+len(w)<101:v[-1]+=' '+w
  else:v.append(w)
 os.makedirs('/output',exist_ok=True)

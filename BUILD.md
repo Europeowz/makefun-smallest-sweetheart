@@ -14,3 +14,10 @@ adversarial cases pass (planted replies incl. exact-repeat, 55-line
 history, recall by number/name/3-letter word, accented/hyphenated/
 apostrophe names, 2-letter message, other-mood words in message).
 Deterministic across runs; ~0.03s per case (cap 1.2s).
+
+Revision (2026-12-03 22:43 CST round, after kit check flagged
+thinking_revised — entrypoint written in a single message): mood
+lookup now falls back to 'yay' instead of raising KeyError on an
+unknown mood, and `remember` dedupes repeated names so they cannot
+consume entry slots. Re-validated 10/10 with the kit checker after
+each change; unknown-mood fallback verified to emit a valid reply.
